@@ -232,139 +232,7 @@
             color: #60a5fa;
         }
 
-        /* Practice Mode Styles */
-        .practice-section {
-            max-width: 700px;
-            margin: 3rem auto 0 auto;
-            display: none;
-        }
 
-        .practice-section.visible {
-            display: block;
-        }
-
-        .practice-title {
-            text-align: center;
-            font-size: 1.4rem;
-            margin-bottom: 1.5rem;
-            color: #cbd5e1;
-        }
-
-        .practice-title span {
-            background: linear-gradient(90deg, #34d399, #60a5fa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .practice-card {
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid rgba(148, 163, 184, 0.12);
-            border-radius: 20px;
-            padding: 2rem;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .practice-question {
-            font-size: 1.3rem;
-            color: #f1f5f9;
-            margin-bottom: 1.5rem;
-            line-height: 1.5;
-            min-height: 3rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .practice-question strong {
-            color: #60a5fa;
-            margin-right: 0.5rem;
-        }
-
-        .practice-answer {
-            font-size: 1.1rem;
-            color: #a78bfa;
-            margin-bottom: 1.5rem;
-            min-height: 2.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-style: italic;
-            opacity: 0;
-            transform: translateY(-10px);
-            transition: all 0.4s ease;
-        }
-
-        .practice-answer.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .practice-answer strong {
-            color: #34d399;
-            font-style: normal;
-            margin-right: 0.5rem;
-        }
-
-        .practice-btns {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .practice-btns button {
-            padding: 0.8rem 2rem;
-            border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .reveal-btn {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: #fff;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);
-        }
-
-        .reveal-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
-        }
-
-        .next-btn {
-            background: linear-gradient(135deg, #3b82f6, #6366f1);
-            color: #fff;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.25);
-        }
-
-        .next-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
-        }
-
-        .practice-counter {
-            text-align: center;
-            margin-top: 1rem;
-            color: #64748b;
-            font-size: 0.9rem;
-        }
-
-        .divider {
-            max-width: 700px;
-            margin: 3rem auto 2rem auto;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.2), transparent);
-            display: none;
-        }
-
-        .divider.visible {
-            display: block;
-        }
     </style>
 </head>
 <body>
@@ -388,25 +256,11 @@
     <ul class="question-list" id="questionList"></ul>
     <p class="empty-msg" id="emptyMsg">No questions added yet. Start by typing above!</p>
 
-    <div class="divider" id="divider"></div>
 
-    <div class="practice-section" id="practiceSection">
-        <h2 class="practice-title"><span>Practice Mode</span> — Test Yourself</h2>
-        <div class="practice-card">
-            <div class="practice-question" id="practiceQuestion">Question appears here</div>
-            <div class="practice-answer" id="practiceAnswer">Answer appears here</div>
-            <div class="practice-btns">
-                <button class="reveal-btn" id="revealBtn" onclick="revealAnswer()">Show Answer</button>
-                <button class="next-btn" id="nextQBtn" onclick="nextPracticeQuestion()" style="display:none;">Next Question</button>
-            </div>
-        </div>
-        <div class="practice-counter" id="practiceCounter">Question 1 of 3</div>
-    </div>
 
     <script>
         let questionCount = 0;
         let qaBank = [];
-        let practiceIndex = 0;
 
         function addQuestion() {
             const qInput = document.getElementById('questionInput');
@@ -487,55 +341,6 @@
             const div = document.createElement('div');
             div.textContent = text;
             return div.innerHTML;
-        }
-
-        /* Practice Mode Functions */
-        function updatePracticeMode() {
-            const practiceSection = document.getElementById('practiceSection');
-            const divider = document.getElementById('divider');
-
-            if (qaBank.length > 0) {
-                practiceSection.classList.add('visible');
-                divider.classList.add('visible');
-                practiceIndex = 0;
-                loadPracticeQuestion();
-            } else {
-                practiceSection.classList.remove('visible');
-                divider.classList.remove('visible');
-            }
-        }
-
-        function loadPracticeQuestion() {
-            if (qaBank.length === 0) return;
-
-            const qEl = document.getElementById('practiceQuestion');
-            const aEl = document.getElementById('practiceAnswer');
-            const revealBtn = document.getElementById('revealBtn');
-            const nextBtn = document.getElementById('nextQBtn');
-            const counter = document.getElementById('practiceCounter');
-
-            qEl.innerHTML = `<strong>Q${practiceIndex + 1}.</strong> ${escapeHtml(qaBank[practiceIndex].question)}`;
-            aEl.innerHTML = `<strong>Ans:</strong> ${escapeHtml(qaBank[practiceIndex].answer)}`;
-            aEl.classList.remove('revealed');
-
-            revealBtn.style.display = 'inline-block';
-            nextBtn.style.display = 'none';
-            counter.textContent = `Question ${practiceIndex + 1} of ${qaBank.length}`;
-        }
-
-        function revealAnswer() {
-            const aEl = document.getElementById('practiceAnswer');
-            const revealBtn = document.getElementById('revealBtn');
-            const nextBtn = document.getElementById('nextQBtn');
-
-            aEl.classList.add('revealed');
-            revealBtn.style.display = 'none';
-            nextBtn.style.display = 'inline-block';
-        }
-
-        function nextPracticeQuestion() {
-            practiceIndex = (practiceIndex + 1) % qaBank.length;
-            loadPracticeQuestion();
         }
 
         document.getElementById('questionInput').addEventListener('keypress', function(e) {
